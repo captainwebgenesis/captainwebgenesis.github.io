@@ -16,10 +16,23 @@
 .whatsapp-float{position:fixed;left:22px;bottom:22px;z-index:1000;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#062b16;box-shadow:0 8px 28px #0008;font-size:27px;font-weight:700;border:2px solid #d9ffe7}.whatsapp-float:hover{transform:translateY(-2px)}
 @media(max-width:900px){.nav{display:none}.grid{grid-template-columns:1fr}}
 @media(max-width:520px){.whatsapp-float{left:14px;bottom:16px;width:50px;height:50px}.callout{padding:16px}}
+
+/* Subtle interactive hover motion and cursor smoke trail */
+@keyframes cwgWiggle{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-1px,-1px) rotate(-.35deg)}50%{transform:translate(1px,1px) rotate(.35deg)}75%{transform:translate(-.5px,.5px) rotate(-.2deg)}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  a:hover,button:hover,.card:hover,.panel:hover,.coin:hover,.feature:hover,.topics a:hover,
+  h1:hover,h2:hover,h3:hover,p:hover,span:hover,strong:hover,small:hover,label:hover{
+    animation:cwgWiggle .28s ease-in-out 1;
+  }
+  .card:hover{border-color:#54d6d0;box-shadow:0 8px 24px #0005}
+}
+#cwg-smoke{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
 </style></head><body>
 <div class="top"><div class="wrap"><span>INDEPENDENT DIGITAL INTELLIGENCE · EST. 2024</span><span id="today">GLOBAL · DAILY BRIEFING</span></div></div>
-<header class="wrap brandbar"><a class="brand" href="#home">CAPTAINWEB <span>GENESIS</span><small>DAILY HACKER · DIGITAL INTELLIGENCE</small></a><nav class="nav"><a href="#home">Home</a><a href="#blog">Blog</a><a href="#hire-a-hacker">Hire a Hacker</a><a href="#services">Services</a><a href="#crypto-investigations">Crypto Investigations</a><a href="#asset-tracing">Asset Tracing</a></nav><a class="btn desktop-contact" href="#contact">CONTACT US</a><button class="menu-btn" id="menuBtn" aria-expanded="false">MENU ☰</button></header>
-<nav class="mobile-nav wrap" id="mobileNav"><a href="#home">Home</a><a href="#blog">Blog</a><a href="#hire-a-hacker">Hire a Hacker</a><a href="#services">Services</a><a href="#crypto-investigations">Crypto Investigations</a><a href="#asset-tracing">Asset Tracing</a><a href="#latest">Latest articles</a><a href="#contact">Contact</a></nav>
+<header class="wrap brandbar"><a class="brand" href="#home">CAPTAINWEB <span>GENESIS</span><small>DAILY HACKER · DIGITAL INTELLIGENCE</small></a><nav class="nav"><a href="/?section=home" target="_blank" rel="noopener">Home</a><a href="/?section=blog" target="_blank" rel="noopener">Blog</a><a href="/?section=hire-a-hacker" target="_blank" rel="noopener">Hire a Hacker</a><a href="/?section=services" target="_blank" rel="noopener">Services</a><a href="/?section=crypto-investigations" target="_blank" rel="noopener">Crypto Investigations</a><a href="/?section=asset-tracing" target="_blank" rel="noopener">Asset Tracing</a></nav><a class="btn desktop-contact" href="#contact">CONTACT US</a><button class="menu-btn" id="menuBtn" aria-expanded="false">MENU ☰</button></header>
+<nav class="mobile-nav wrap" id="mobileNav"><a href="/?section=home" target="_blank" rel="noopener">Home</a><a href="/?section=blog" target="_blank" rel="noopener">Blog</a><a href="/?section=hire-a-hacker" target="_blank" rel="noopener">Hire a Hacker</a><a href="/?section=services" target="_blank" rel="noopener">Services</a><a href="/?section=crypto-investigations" target="_blank" rel="noopener">Crypto Investigations</a><a href="/?section=asset-tracing" target="_blank" rel="noopener">Asset Tracing</a><a href="#latest">Latest articles</a><a href="#contact">Contact</a></nav>
 <div class="ticker"><div class="wrap tickrow"><span>BTC <b id="btc">Loading…</b></span><span>ETH <b id="eth">Loading…</b></span><span>SOL <b id="sol">Loading…</b></span><span>BNB <b id="bnb">Loading…</b></span><span>MARKET DATA <b id="marketState">CONNECTING</b></span></div></div>
 <main class="wrap" id="home"><div id="homeView">
 <section class="hero"><div><div class="eyebrow">THE SIGNAL IN THE NOISE</div><h1>Know more.<br>Stay ahead.</h1><p>Independent coverage of cryptocurrency, cybersecurity and digital investigations. Clear reporting for a world that moves at the speed of code.</p><div class="actions"><a class="btn" href="#latest">EXPLORE THE LATEST</a><a class="btn ghost" href="#about">OUR MISSION</a></div></div><article class="feature"><div class="tag">FEATURED · DIGITAL SECURITY</div><h2>The new frontier of digital trust starts with better intelligence.</h2><p>INSIGHT · SECURITY · INVESTIGATION</p></article></section>
@@ -51,8 +64,8 @@ const $=id=>document.getElementById(id);let activeFilter="All",toastTimer;
 function notify(s){$("toast").textContent=s;$("toast").classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),3500)}
 function renderCards(){const q=$("searchInput").value.trim().toLowerCase();const list=articles.filter(a=>(activeFilter==="All"||a.category===activeFilter)&&(!q||(a.title+" "+a.dek+" "+a.category+" "+a.body).toLowerCase().includes(q)));$("articleCards").innerHTML=list.length?list.map(a=>'<article class="card"><div class="art '+a.art+'" role="img" aria-label="'+(a.alt||a.title)+'">'+a.icon+'</div><div class="cardbody"><div class="meta">'+a.label+'</div><h3>'+a.title+'</h3><p>'+a.dek+'</p><button class="read" data-article="'+a.id+'">READ ARTICLE →</button></div></article>').join(""):'<div class="empty">No articles match your search. Try another keyword or topic.</div>';$("resultCount").textContent="Showing "+list.length+" of "+articles.length+" articles";}
 function openArticle(id){const a=articles.find(x=>x.id===id);if(!a){location.hash="latest";return;}$("homeView").classList.add("hidden");$("articleView").classList.remove("hidden");$("articleCategory").textContent=a.label;$("articleTitle").textContent=a.title;$("articleDek").textContent=a.dek;$("articleMeta").textContent=a.date+" · "+(a.author||"Daily Hacker Editorial")+" · "+(a.readingTime||"");$("articleBody").innerHTML=a.body;document.title=(a.metaTitle||a.title)+" | CaptainWeb Genesis";let md=document.querySelector('meta[name="description"]');if(md&&a.metaDescription)md.content=a.metaDescription;window.scrollTo({top:0,behavior:"smooth"});}
-function route(){if(location.hash.startsWith("#article/"))openArticle(decodeURIComponent(location.hash.slice(9)));else{$("articleView").classList.add("hidden");$("homeView").classList.remove("hidden");}}
-$("articleCards").addEventListener("click",e=>{const b=e.target.closest("[data-article]");if(b)location.hash="article/"+b.dataset.article;});
+function route(){const params=new URLSearchParams(location.search);const articleId=params.get("article");const section=params.get("section");if(articleId){openArticle(articleId);}else if(location.hash.startsWith("#article/")){openArticle(decodeURIComponent(location.hash.slice(9)));}else{$("articleView").classList.add("hidden");$("homeView").classList.remove("hidden");if(section){requestAnimationFrame(()=>{const target=$(section);if(target)target.scrollIntoView({behavior:"smooth",block:"start"});});}}}
+$("articleCards").addEventListener("click",e=>{const b=e.target.closest("[data-article]");if(b)window.open("/?article="+encodeURIComponent(b.dataset.article),"_blank","noopener");});
 $("searchInput").addEventListener("input",renderCards);
 document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{activeFilter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));renderCards();}));
 document.querySelectorAll("[data-topic]").forEach(a=>a.addEventListener("click",()=>{activeFilter=a.dataset.topic;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x.dataset.filter===activeFilter));renderCards();}));
@@ -64,4 +77,28 @@ $("today").textContent=new Date().toLocaleDateString("en-US",{year:"numeric",mon
 async function loadMarkets(){const pairs=[["btc","bitcoin"],["eth","ethereum"],["sol","solana"],["bnb","binancecoin"]];try{const r=await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,binancecoin&vs_currencies=usd&include_24hr_change=true",{cache:"no-store"});if(!r.ok)throw Error();const d=await r.json();pairs.forEach(p=>{const v=d[p[1]];if(!v||typeof v.usd!=="number")throw Error();const price="$"+v.usd.toLocaleString("en-US",{maximumFractionDigits:v.usd<1?4:2});$(p[0]).textContent=price;$(p[0]+"Card").textContent=price;$(p[0]+"Change").textContent=(v.usd_24h_change>=0?"+":"")+v.usd_24h_change.toFixed(2)+"% · 24h";$(p[0]+"Change").className=v.usd_24h_change>=0?"up":"down";});$("marketState").textContent="LIVE";$("marketState").className="up";$("marketNote").textContent="Latest available public market data in USD. Refresh to request an updated snapshot.";}catch(e){pairs.forEach(p=>{$(p[0]).textContent="Unavailable";$(p[0]+"Card").textContent="—";$(p[0]+"Change").textContent="Feed unavailable";});$("marketState").textContent="OFFLINE";$("marketNote").textContent="The public market feed could not be reached. Prices are hidden rather than showing stale or invented values.";}}
 loadMarkets();
 </script>
-<script>var Tawk_API=Tawk_API||{},Tawk_LoadStart=new Date();(function(){var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];s1.async=true;s1.src='https://embed.tawk.to/6b11b47ab6efc83cba157b1f/1k8uii083';s1.charset='UTF-8';s1.setAttribute('crossorigin','*');s0.parentNode.insertBefore(s1,s0)})();</script></body></html>
+<script>var Tawk_API=Tawk_API||{},Tawk_LoadStart=new Date();(function(){var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];s1.async=true;s1.src='https://embed.tawk.to/6b11b47ab6efc83cba157b1f/1k8uii083';s1.charset='UTF-8';s1.setAttribute('crossorigin','*');s0.parentNode.insertBefore(s1,s0)})();</script>
+<script>
+(function(){
+ if(window.matchMedia("(hover:none), (prefers-reduced-motion:reduce)").matches)return;
+ const canvas=document.createElement("canvas");canvas.id="cwg-smoke";document.body.appendChild(canvas);
+ const ctx=canvas.getContext("2d");let w=0,h=0,particles=[];
+ function resize(){const d=Math.min(window.devicePixelRatio||1,2);w=canvas.width=Math.floor(innerWidth*d);h=canvas.height=Math.floor(innerHeight*d);canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";ctx.setTransform(d,0,0,d,0,0);}
+ resize();addEventListener("resize",resize,{passive:true});
+ let last=0;
+ addEventListener("pointermove",function(e){
+  if(e.pointerType==="touch")return;
+  const now=performance.now();if(now-last<18)return;last=now;
+  for(let i=0;i<2;i++)particles.push({x:e.clientX+(Math.random()-.5)*8,y:e.clientY+(Math.random()-.5)*8,vx:(Math.random()-.5)*.7,vy:-.35-Math.random()*.65,r:5+Math.random()*8,a:.15+Math.random()*.13,life:32+Math.random()*20});
+ },{passive:true});
+ function draw(){
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  particles=particles.filter(p=>p.life>0);
+  for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.r+=.12;p.a*=.975;p.life--;ctx.beginPath();ctx.fillStyle="rgba(165,174,184,"+p.a+")";ctx.shadowColor="rgba(160,170,180,.22)";ctx.shadowBlur=10;ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}
+  ctx.shadowBlur=0;requestAnimationFrame(draw);
+ }
+ draw();
+})();
+</script>
+
+</body></html>
