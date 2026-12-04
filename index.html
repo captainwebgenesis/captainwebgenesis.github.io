@@ -110,7 +110,8 @@ function route(){const params=new URLSearchParams(location.search);const pathMat
 function navigate(url){history.pushState({}, "", url);route();}
 document.querySelectorAll('[data-section]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();navigate(a.getAttribute("href"));$("mobileNav").classList.remove("open");$("menuBtn").setAttribute("aria-expanded","false");}));
 document.querySelectorAll('.brand[href="#home"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();navigate("/?section=home");}));
-$("latestShowAll").addEventListener("click",()=>{cardsExpanded=true;renderCards();});$("sectionAllBtn").addEventListener("click",()=>renderSection(activeSectionKey,true));$("articleCards").addEventListener("click",e=>{const b=e.target.closest("[data-article]");if(b)navigate("/articles/"+encodeURIComponent(b.dataset.article)+"/");});
+$("latestShowAll").addEventListener("click",()=>{cardsExpanded=true;renderCards();});$("sectionAllBtn").addEventListener("click",()=>renderSection(activeSectionKey,true));$("articleBack").addEventListener("click",e=>{e.preventDefault();navigate($("articleBack").getAttribute("href"));});
+$("articleCards").addEventListener("click",e=>{const b=e.target.closest("[data-article]");if(b)navigate("/articles/"+encodeURIComponent(b.dataset.article)+"/");});
 $("sectionCards").addEventListener("click",e=>{const b=e.target.closest("[data-article]");if(b)navigate("/articles/"+encodeURIComponent(b.dataset.article)+"/");});
 window.addEventListener("popstate",route);
 $("searchInput").addEventListener("input",renderCards);
