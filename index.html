@@ -50,6 +50,7 @@ body{background-color:var(--bg);background-image:linear-gradient(180deg,rgba(5,1
 #articleView{max-width:100%;border:1px solid rgba(110,140,175,.2)}
 @media(max-width:600px){.hero{padding:24px 18px}.section#blog,.section#hire-a-hacker,.section#services,.section#crypto-investigations,.section#asset-tracing{padding:18px}.card-image{height:160px}}
 
+ .section-actions{display:flex;justify-content:flex-start;align-items:center;margin:18px 0 8px;gap:12px}
 </style></head><body>
 <div class="top"><div class="wrap"><span>INDEPENDENT DIGITAL INTELLIGENCE · EST. 2024</span><span id="today">GLOBAL · DAILY BRIEFING</span></div></div>
 <header class="wrap brandbar"><a class="brand" href="#home">CAPTAINWEB <span>GENESIS</span><small>DAILY HACKER · DIGITAL INTELLIGENCE</small></a><nav class="nav"><a href="/?section=home" data-section="home">Home</a><a href="/?section=blog" data-section="blog">Blog</a><a href="/?section=hire-a-hacker" data-section="hire-a-hacker">Hire a Hacker</a><a href="/?section=services" data-section="services">Services</a><a href="/?section=crypto-investigations" data-section="crypto-investigations">Crypto Investigations</a><a href="/?section=asset-tracing" data-section="asset-tracing">Asset Tracing</a></nav><a class="btn desktop-contact" href="#contact">CONTACT US</a><button class="menu-btn" id="menuBtn" aria-expanded="false">MENU ☰</button></header>
@@ -113,7 +114,7 @@ $("sectionCards").addEventListener("click",e=>{const b=e.target.closest("[data-a
 window.addEventListener("popstate",route);
 $("searchInput").addEventListener("input",renderCards);
 document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{activeFilter=b.dataset.filter;cardsExpanded=false;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));renderCards();}));
-document.querySelectorAll("[data-topic]").forEach(a=>a.addEventListener("click",()=>{activeFilter=a.dataset.topic;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x.dataset.filter===activeFilter));renderCards();}));
+document.querySelectorAll("[data-topic]").forEach(a=>a.addEventListener("click",()=>{activeFilter=a.dataset.topic;cardsExpanded=false;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x.dataset.filter===activeFilter));renderCards();}));
 $("menuBtn").addEventListener("click",()=>{const n=$("mobileNav"),v=n.classList.toggle("open");$("menuBtn").setAttribute("aria-expanded",String(v));});
 $("mobileNav").addEventListener("click",e=>{if(e.target.closest("a")&&!e.target.closest("[data-section]")){$("mobileNav").classList.remove("open");$("menuBtn").setAttribute("aria-expanded","false");}});
 window.addEventListener("hashchange",route);
